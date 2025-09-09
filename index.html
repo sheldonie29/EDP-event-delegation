@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping List</title>
+    <style>
+        .list-item {
+            cursor: pointer;
+            padding: 8px;
+            font-family: sans-serif;
+        }
+        .checked {
+            text-decoration: line-through;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Shopping List</h1>
+    <ul id="shopping-list">
+        <li class="list-item">Milk</li>
+        <li class="list-item">Bread</li>
+        <li class="list-item">Eggs</li>
+    </ul>
+
+    <button id="add-item-button">Add New Item</button>
+
+    <script>
+        // Get the parent element, the list
+        const shoppingList = document.getElementById("shopping-list");
+        const addItemButton = document.getElementById("add-item-button");
+
+        // Use event delegation! We only need ONE listener on the parent <ul>
+        shoppingList.addEventListener("click", (event) => {
+            // We check if the thing clicked was an <li> element
+            // This is the "waiter" checking which "customer" is ready
+            if (event.target.tagName === "LI") {
+                // If it was an <li>, we toggle the "checked" class
+                event.target.classList.toggle("checked");
+            }
+        });
+
+        // This part adds a new item to the list
+        addItemButton.addEventListener("click", () => {
+            const newItemText = prompt("What item do you want to add?");
+            if (newItemText) {
+                const newItem = document.createElement("li");
+                newItem.textContent = newItemText;
+                newItem.classList.add("list-item");
+                shoppingList.appendChild(newItem);
+            }
+        });
+    </script>
+
+</body>
+</html>
